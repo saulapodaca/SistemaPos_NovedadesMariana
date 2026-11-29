@@ -7,14 +7,16 @@
     <packaging>pom</packaging>
     <modules>
         <module>dto_negocios</module>
-        <module>objetosNegocio</module>
         <module>persistencia</module>
+        <module>objetosNegocio</module>
         <module>negocios_GestorEmpleados</module>
         <module>negocios_AdministradorEmpleados</module>
         <module>negocios_GestorInventario</module>
         <module>negocios_GestorVentas</module>
         <module>negocios_GestorReportes</module>
         <module>negocios_GestorPagos</module>
+        <module>negocios_GeneradorTicket</module>
+        <module>negocios_ServicioFacturacion</module>
         <module>negocios_RealizarVenta</module>
         <module>presentacion_NovedadesMariana</module>
     </modules>
@@ -22,4 +24,15 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
     </properties>
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.2.2</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 </project>
