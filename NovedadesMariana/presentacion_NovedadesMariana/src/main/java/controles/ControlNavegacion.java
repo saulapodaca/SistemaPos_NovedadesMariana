@@ -49,6 +49,8 @@ public final class ControlNavegacion {
                 abrirMenuVentas();
             } else if ("INVENTARIO".equalsIgnoreCase(modulo)) {
                 abrirMenuInventario();
+            } else if ("REPORTES".equalsIgnoreCase(modulo)) {
+                abrirReportes();
             }
         });
         abrirMenuVentas();
@@ -93,7 +95,10 @@ public final class ControlNavegacion {
         cerrarModal();
         if (panelVenta != null) panelVenta.detenerBusqueda();
         panelVenta = null;
+        formPrincipal.seleccionarModulo("REPORTES");
         formPrincipal.mostrarPanel(new PanelReportes(ControlGenerarReporte.getInstance(), this));
+    }
+
     public void abrirMenuInventario() {
         cerrarModal();
         if (panelVenta != null) panelVenta.detenerBusqueda();
