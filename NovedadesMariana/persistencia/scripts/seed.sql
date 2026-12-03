@@ -144,3 +144,5 @@ ORDER BY p.id, t.id;
 
 SELECT folio, subtotal, iva, total
 FROM Ventas WHERE id BETWEEN 900001 AND 900003;
+
+

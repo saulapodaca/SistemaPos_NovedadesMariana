@@ -45,7 +45,7 @@ public final class PanelModalEditarProducto extends JPanel {
                                     ControlNavegacion navegacion,
                                     Runnable alTerminar) {
         super(new BorderLayout());
-        this.productoOriginal = Objects.requireNonNull(producto, "El producto a modificar es requerido.");
+        this.productoOriginal = producto;
         this.esNuevo = (producto == null || producto.getId() == null);
         this.control = control;
         this.navegacion = navegacion;
@@ -179,6 +179,9 @@ public final class PanelModalEditarProducto extends JPanel {
             JButton btnMasTalla = Estilo.botonPersonalizado(
                     "+ Agregar Fila", new Color(241, 245, 249), new Color(203, 213, 225), Estilo.TEXTO_OSCURO);
             btnMasTalla.setFont(new Font("SansSerif", Font.BOLD, 11));
+            btnMasTalla.addActionListener(e -> modeloTallas.addRow(new Object[]{"", 0}));
+            barraTallas.add(btnMasTalla);
+            panel.add(barraTallas);
         }
         for (Component c : panel.getComponents()) {
             if (c instanceof JComponent jc) jc.setAlignmentX(LEFT_ALIGNMENT);
@@ -319,7 +322,7 @@ public final class PanelModalEditarProducto extends JPanel {
             navegacion.cerrarModal();
             if (alTerminar != null) alTerminar.run();
             JOptionPane.showMessageDialog(this,
-                    esNuevo ? "Producto registrado con éxito en el catálogo." : "Producto ",
+                    esNuevo ? "Producto registrado con éxito en el catálogo." : "Producto actualizado con éxito.",
                     "Operación Exitosa", JOptionPane.INFORMATION_MESSAGE);
         });
     }
